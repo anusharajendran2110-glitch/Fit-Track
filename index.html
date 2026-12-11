@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ONYX Fitness Tracker</title>
+    <meta name="claude:search" content="FitTrack is a dark-themed fitness tracking web page for students. It has a home banner, a user profile form, fitness level and exercise type chips, daily activity trackers for sleep, steps, water, heart rate, calories and exercise time, daily and weekly challenges, a weekly report and a monthly reward target. Similar to a simple fitness dashboard or habit tracker.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+
+<style>
+
+:root {
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #101827;
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101827;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    background: #080f1d;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 { color: #00e5a0; }
+
+nav a { color: white; text-decoration: none; margin: 10px; }
+nav a:hover { color: #00e5a0; }
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #172c40, #075d59);
+}
+
+.hero h1 { font-size: 40px; margin-bottom: 20px; }
+.hero p { margin-bottom: 25px; }
+
+.btn {
+    background: #00e5a0;
+    color: black;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* PROFILE SECTION */
+
+section { padding: 50px 8% 25px; text-align: center; }
+section h2 { color: #00e5a0; margin-bottom: 25px; }
+
+/* ALL CARDS */
+
+.card {
+    background: #1d2a3b;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* COMMON CARD SPACING */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 8% 50px;
+}
+
+.card h2 { color: #00e5a0; margin-bottom: 15px; }
+
+/* INPUTS */
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    background: #00e5a0;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FITNESS SELECTION */
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips button { padding: 10px 15px; }
+.chips button.active { background: #00bcd4; color: white; }
+
+/* ACTIVITY TRACKERS */
+
+.trackers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.tracker { background: #26374a; padding: 20px; border-radius: 12px; text-align: center; }
+.tracker b { display: block; color: #00e5a0; font-size: 22px; margin-bottom: 10px; }
+.tracker span { display: block; margin-bottom: 10px; }
+
+/* CHALLENGE */
+
+.progress { background: #39485a; height: 12px; border-radius: 20px; margin: 15px 0; }
+.daily { background: #00e5a0; width: 65%; height: 12px; border-radius: 20px; }
+.weekly { background: #00bcd4; width: 45%; height: 12px; border-radius: 20px; }
+
+/* MESSAGE */
+
+.msg { display: none; margin-top: 20px; color: #00e5a0; }
+
+/* REWARD */
+
+.reward { background: #075d59; padding: 40px; border-radius: 20px; text-align: center; }
+.reward h1 { color: #00e5a0; }
+
+/* BUTTON ALIGNMENT */
+
+.btn-green { background: #00e5a0; margin-top: 15px; }
+.btn-blue { background: #00bcd4; margin-top: 10px; }
+.btn-outline { background: transparent; color: #00e5a0; border: 2px solid #00e5a0; }
+
+/* FOOTER */
+
+footer { background: #080f1d; text-align: center; padding: 30px; color: white; }
+footer h2 { color: #00e5a0; margin-bottom: 10px; }
+footer p { margin-top: 10px; }
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+    header { flex-direction: column; gap: 15px; }
+    nav a { font-size: 13px; margin: 5px; }
+    .hero h1 { font-size: 28px; }
+    .dashboard { padding: 20px 5% 40px; gap: 20px; }
+    .card { padding: 20px; }
+    .chips button { font-size: 12px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2>FIT TRACK</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#profile">Profile</a>
+        <a href="#activities">Activities</a>
+        <a href="#progress">Progress</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <h1>FITNESS STARTS WITH YOU</h1>
+
+    <p>Track Your Activities | Stay Healthy | Stay Motivated</p>
+
+    <a href="#profile" class="btn">Get Started</a>
+</div>
+
+<!-- USER PROFILE -->
+
+<section id="profile">
+
+    <h2>User Profile</h2>
+
+    <div class="card">
+
+        <form onsubmit="return false">
+
+            <label>Name</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Age</label>
+            <input type="number" placeholder="Enter age">
+
+            <label>Gender</label>
+            <select>
+                <option>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Height (cm)</label>
+            <input type="number" placeholder="Enter height">
+
+            <label>Weight (kg)</label>
+            <input type="number" placeholder="Enter weight">
+
+            <label>Fitness Level</label>
+            <select>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <button type="button" onclick="showMsg('profileMsg')">Save Profile</button>
+
+            <div class="msg" id="profileMsg">✅ Profile saved!</div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="dashboard">
+
+    <!-- FITNESS LEVEL -->
+
+    <div class="card">
+
+        <h2>Select Fitness Level</h2>
+
+        <div class="chips" id="level">
+            <button class="active" onclick="select(this,'level')">Beginner</button>
+            <button onclick="select(this,'level')">Intermediate</button>
+            <button onclick="select(this,'level')">Advanced</button>
+        </div>
+
+        <h2 style="margin-top:20px">Select Exercise Type</h2>
+
+        <div class="chips" id="type">
+            <button class="active" onclick="select(this,'type')">Flexibility</button>
+            <button onclick="select(this,'type')">Cardio</button>
+            <button onclick="select(this,'type')">Home Exercises</button>
+            <button onclick="select(this,'type')">Outdoor Activities</button>
+            <button onclick="select(this,'type')">Aerobics</button>
+        </div>
+
+    </div>
+
+    <!-- DAILY ACTIVITIES -->
+
+    <div class="card" id="activities">
+
+        <h2>Track Daily Activities</h2>
+
+        <div class="trackers">
+
+            <div class="tracker">
+                <b>7.2 hrs</b>
+                <span>Sleep</span>
+                <input type="range" min="0" max="12" value="7">
+            </div>
+
+            <div class="tracker">
+                <b>6500</b>
+                <span>Steps</span>
+                <input type="range" min="0" max="15000" value="6500">
+            </div>
+
+            <div class="tracker">
+                <b>5 / 8</b>
+                <span>Hydration (Glasses)</span>
+                <input type="range" min="0" max="8" value="5">
+            </div>
+
+            <div class="tracker">
+                <b>78 bpm</b>
+                <span>Heart Rate</span>
+                <input type="number" value="78">
+            </div>
+
+            <div class="tracker">
+                <b>1800 kcal</b>
+                <span>Nutrition</span>
+                <input type="number" value="1800">
+            </div>
+
+            <div class="tracker">
+                <b>35 min</b>
+                <span>Exercise Duration</span>
+                <input type="number" value="35">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DAILY CHALLENGE -->
+
+    <div class="card">
+
+        <h2>Daily & Weekly Challenge</h2>
+
+        <p>
+            <b>Today's Challenge:</b>
+            8000 Steps + 30 min Cardio + 8 Glasses Water
+        </p>
+
+        <br>
+
+        <div class="tracker">
+            <b>Progress</b>
+            <input type="range" min="0" max="100" value="65">
+        </div>
+
+    </div>
+
+    <!-- DAILY PROGRESS -->
+
+    <div class="card" id="progress">
+
+        <p>Daily Progress: 65% Completed</p>
+
+        <button class="btn btn-green" onclick="checkTarget()">
+            Check Whether Daily Target is Achieved
+        </button>
+
+        <div class="msg" id="msg">
+            🎉 Great Job! Daily target achieved.
+            Keep it up! You are getting fitter every day.
+        </div>
+
+    </div>
+
+    <!-- WEEKLY REPORT -->
+
+    <div class="card">
+
+        <h2>Progress & Weekly Report</h2>
+
+        <p>
+            ✅ Monday: 6500 steps, 30 min<br>
+            ✅ Tuesday: 7000 steps, 35 min<br>
+            ✅ Wednesday: 8000 steps, 40 min<br>
+            📈 <b>Improvement: +15% this week!</b>
+        </p>
+
+        <br>
+
+        <button class="btn btn-blue" onclick="showMsg('weeklyMsg')">
+            Generate Weekly Progress Report
+        </button>
+
+        <div class="msg" id="weeklyMsg">
+            Weekly Progress Report Generated: Steps +15%, Sleep Improved, Fitness Level Up!
+        </div>
+
+    </div>
+
+    <!-- MONTHLY TARGET -->
+
+    <div class="card">
+
+        <h2>Monthly Target</h2>
+
+        <div class="reward">
+            🏆 Monthly Target Achieved!
+            <br>
+            You Earned <b>500 Reward Points</b>
+        </div>
+
+        <br>
+
+        <button class="btn btn-outline" onclick="showMsg('reminderMsg')">
+            Send Reminder
+        </button>
+
+        <div class="msg" id="reminderMsg">
+            Reminder Sent: Do 20 min Flexibility today to reach your monthly goal!
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>FIT TRACK</h2>
+    <p>Stay Active | Stay Healthy | Stay Motivated</p>
+    <p>Fitness Activities and Tracking System</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function select(btn, group) {
+    document.querySelectorAll('#' + group + ' button')
+    .forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function checkTarget() {
+    document.getElementById('msg').style.display = 'block';
+}
+
+function showMsg(id) {
+    document.getElementById(id).style.display = 'block';
+}
+
+</script>
+
+</body>
+</html>
